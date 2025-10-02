@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Кнопка с иконкой</title>
+<style>
+  button {
+    background-color: #eee;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  img {
+    width: 24px;
+    height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<button id="iconButton">
+  <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/arrow-down-left-circle.svg" id="iconImage" alt="icon" />
+</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('iconButton');
+  const icon = document.getElementById('iconImage');
+
+  const icon2Src = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/arrow-down-left-circle-fill.svg';
+
+  button.addEventListener('click', () => {
+    if (icon.src.includes('arrow-down-left-circle.svg') && !icon.src.includes('fill')) {
+      icon.src = icon2Src;
+    } else {
+      icon.src = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/arrow-down-left-circle.svg';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+<!--  
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Размер экрана</title>
+</head>
+<body>
+
+<button id="showSizeBtn">Показать размер экрана</button>
+
+<script>
+  const btn = document.getElementById('showSizeBtn');
+  
+  btn.onclick = function() {
+    const wid = window.innerWidth;
+    const hei = window.innerHeight;
+    
+
+    alert("Размер экрана: "+wid+" x "+hei);
+  }
+</script>
+
+</body>
+</html>
+-->
+
+
+
+
+
+
+
+
+
+<!--  
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Чат с эхо-сервером</title>
+  <style>
+    #chat {
+      border: 1px solid #ccc;
+      height: 300px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-family: Arial, sans-serif;
+    }
+    .message {
+      margin: 5px 0;
+      padding: 5px 10px;
+      border-radius: 5px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+    .message.user {
+      background-color: #d0f0c0;
+      align-self: flex-end;
+      text-align: right;
+      margin-left: auto;
+    }
+    .message.server {
+      background-color: #f0d0d0;
+    }
+    #controls {
+      display: flex;
+      gap: 10px;
+    }
+    #inputMessage {
+      flex-grow: 1;
+      padding: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="chat"></div>
+
+<div id="controls">
+  <input type="text" id="inputMessage" placeholder="Введите сообщение" />
+  <button id="sendBtn">Отправить</button>
+  <button id="geoBtn">Гео-локация</button>
+</div>
+
+<script>
+  const socket = new WebSocket('wss://echo-ws-service.herokuapp.com');
+
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('inputMessage');
+  const sendBtn = document.getElementById('sendBtn');
+  const geoBtn = document.getElementById('geoBtn');
+
+  function addMessage(text, className) {
+    const msg = document.createElement('div');
+    msg.className = 'message ' + className;
+    msg.textContent = text; 
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  sendBtn.onclick = function() {
+    const text = input.value;
+    if(text === '') return;
+    addMessage(text, 'user');
+    socket.send(text);
+    input.value = '';
+  }
+
+
+  socket.onmessage = function(event) {
+    addMessage(event.data, 'server');
+  }
+
+  geoBtn.onclick = function() {
+    if(!navigator.geolocation) {
+      alert('Геолокация не поддерживается вашим браузером');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude  = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        const link = `https://www.openstreetmap.org/#map=18/${latitude}/${longitude}`;
+        
+        const msg = document.createElement('div');
+        msg.className = 'message user';
+        const a = document.createElement('a');
+        a.href = link;
+        a.target = '_blank';
+        a.textContent = 'Моя гео-локация';
+        msg.appendChild(a);
+        chat.appendChild(msg);
+        chat.scrollTop = chat.scrollHeight;
+
+        socket.send(link);
+      },
+      () => alert('Невозможно получить вашу геолокацию')
+    );
+  }
+</script>
+
+</body>
+</html>
+-->
